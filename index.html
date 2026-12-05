@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You, Urooj ✨ | Urooj's World</title>
+    <!-- Custom Rose-Gold & Berry-Pink Heart/Butterfly SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffe299'/%3E%3Cstop offset='50%25' stop-color='%23f38bb2'/%3E%3Cstop offset='100%25' stop-color='%23c82d6b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M32 56C32 56 8 40.5 8 22.5C8 14.5 14.2 8.5 21.8 8.5C26.4 8.5 30.3 10.8 32 14.2C33.7 10.8 37.6 8.5 42.2 8.5C49.8 8.5 56 14.5 56 22.5C56 40.5 32 56 32 56Z'/%3E%3Cpath fill='%23fff8ef' d='M48 10L49.5 14.5L54 16L49.5 17.5L48 22L46.5 17.5L42 16L46.5 14.5Z'/%3E%3C/svg%3E">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Luxury Editorial Typography: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        berry: {
+                            950: '#4a0c28',
+                            900: '#6e143c',
+                            800: '#8a194b',
+                            700: '#9b1d54',
+                            600: '#c82d6b',
+                            400: '#f38bb2',
+                            200: '#ffd6e6',
+                        },
+                        goldlux: {
+                            100: '#fff9ea',
+                            200: '#ffe299',
+                            300: '#f7cf79',
+                            400: '#eab664',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =====================================================================
+           1. RICH DEEP-PINK / BERRY-MAGENTA LUXURY ATMOSPHERE (NO BLACK)
+        ===================================================================== */
+        body {
+            background-color: #6e143c;
+            background-image:
+                radial-gradient(circle at 15% 12%, rgba(243, 139, 178, 0.34) 0%, transparent 45%),
+                radial-gradient(circle at 85% 22%, rgba(255, 226, 153, 0.24) 0%, transparent 48%),
+                radial-gradient(circle at 50% 80%, rgba(200, 45, 107, 0.45) 0%, transparent 60%),
+                linear-gradient(165deg, #6e143c 0%, #9b1d54 46%, #c82d6b 100%);
+            color: #fff9f5;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Ambient Berry & Champagne Orbs */
+        @keyframes auroraFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(28px, -24px) scale(1.08); }
+        }
+        .aurora-orb {
+            animation: auroraFloat 14s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        /* Counter-Rotating Crest Orbital Rings */
+        @keyframes orbitCW {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes orbitCCW {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
+        .orbit-cw { animation: orbitCW 24s linear infinite; }
+        .orbit-ccw { animation: orbitCCW 32s linear infinite; }
+
+        /* Gentle Floating Emblem Butterfly */
+        @keyframes emblemFlutter {
+            0%, 100% { transform: translate(0, 0) rotate(12deg) scale(1); }
+            50% { transform: translate(4px, -7px) rotate(18deg) scale(1.06); }
+        }
+        .emblem-butterfly {
+            animation: emblemFlutter 3.2s ease-in-out infinite;
+        }
+
+        /* Frosted Deep-Pink Glassmorphism Card */
+        .berry-glass {
+            background: linear-gradient(155deg, rgba(255, 240, 246, 0.16) 0%, rgba(110, 20, 60, 0.58) 100%);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 226, 153, 0.42);
+            box-shadow:
+                0 24px 56px rgba(74, 12, 40, 0.45),
+                0 0 32px rgba(243, 139, 178, 0.16),
+                inset 0 1px 0 rgba(255, 249, 234, 0.42);
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+        .berry-glass:hover {
+            border-color: rgba(255, 226, 153, 0.72);
+            box-shadow:
+                0 30px 68px rgba(74, 12, 40, 0.55),
+                0 0 42px rgba(255, 226, 153, 0.24),
+                inset 0 1px 0 rgba(255, 249, 234, 0.55);
+        }
+
+        /* Glowing Champagne-Gold Highlighted Phrases */
+        .gold-highlight {
+            position: relative;
+            display: inline-block;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-weight: 700;
+            color: #ffe299;
+            text-shadow: 0 2px 16px rgba(255, 226, 153, 0.45);
+            padding: 0 5px;
+            z-index: 1;
+        }
+        .gold-highlight::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 2px;
+            height: 6px;
+            background: linear-gradient(90deg, rgba(255, 226, 153, 0.42), rgba(243, 139, 178, 0.52));
+            border-radius: 99px;
+            z-index: -1;
+        }
+
+        /* =====================================================================
+           2. MAGNETIC SHIMMER CHAMPAGNE & BERRY-GOLD CTA BUTTONS
+        ===================================================================== */
+        .btn-berry-gold {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffe299 0%, #f38bb2 52%, #d93878 100%);
+            color: #4a0c28;
+            font-weight: 700;
+            border: 1px solid rgba(255, 249, 234, 0.78);
+            box-shadow:
+                0 14px 34px rgba(74, 12, 40, 0.36),
+                0 0 26px rgba(255, 226, 153, 0.36),
+                inset 0 1px 0 rgba(255, 255, 255, 0.85);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+            will-change: transform;
+        }
+        .btn-berry-gold:hover {
+            box-shadow:
+                0 20px 44px rgba(74, 12, 40, 0.48),
+                0 0 36px rgba(255, 226, 153, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+        .btn-berry-gold:active {
+            transform: scale(0.96) !important;
+        }
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-160%) skewX(-24deg); }
+            48%, 100% { transform: translateX(280%) skewX(-24deg); }
+        }
+        .btn-berry-gold::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+            animation: shimmerSweep 3s infinite;
+        }
+
+        /* Luminous Berry-Glass Mood Console Pills */
+        .mood-pill {
+            background: rgba(255, 240, 246, 0.12);
+            border: 1px solid rgba(255, 226, 153, 0.42);
+            color: #fff9ea;
+            box-shadow: 0 8px 20px rgba(74, 12, 40, 0.25);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .mood-pill:hover {
+            border-color: #ffe299;
+            background: rgba(255, 240, 246, 0.22);
+            transform: translateY(-2px);
+        }
+        .mood-pill.is-active {
+            background: linear-gradient(135deg, #ffe299 0%, #f38bb2 100%);
+            color: #4a0c28;
+            font-weight: 700;
+            border-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 26px rgba(74, 12, 40, 0.35), 0 0 18px rgba(255, 226, 153, 0.45);
+        }
+
+        /* =====================================================================
+           3. GOLDEN LIGHT-BLOOM FLASH, COVER GATE & CASCADE REVEAL
+        ===================================================================== */
+        #bloomFlash {
+            background: radial-gradient(circle at center, rgba(255, 250, 235, 0.96) 0%, rgba(255, 226, 153, 0.78) 42%, rgba(243, 139, 178, 0.42) 74%, transparent 100%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #bloomFlash.is-flashing {
+            opacity: 1;
+            transition: opacity 0.16s ease-out;
+        }
+
+        #cover-gate {
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1), filter 0.9s ease;
+            will-change: opacity, transform, filter;
+        }
+        #cover-gate.is-unveiled {
+            opacity: 0;
+            transform: scale(1.1) translateY(-24px);
+            filter: blur(12px);
+            pointer-events: none;
+        }
+
+        .cascade-item {
+            opacity: 0;
+            transform: translateY(34px) scale(0.97);
+            transition:
+                opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .cascade-item.is-revealed {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* =====================================================================
+           4. 3D FLIP CELEBRATION CARDS
+        ===================================================================== */
+        .flip-perspective {
+            perspective: 1200px;
+        }
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 205px;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+        .flip-card.is-flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.35rem;
+            text-align: center;
+        }
+        .flip-front {
+            background: linear-gradient(155deg, rgba(255, 242, 248, 0.18) 0%, rgba(110, 20, 60, 0.72) 100%);
+            border: 1px solid rgba(255, 226, 153, 0.44);
+            box-shadow: 0 16px 36px rgba(74, 12, 40, 0.38);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .flip-card:hover .flip-front {
+            border-color: rgba(255, 226, 153, 0.78);
+            box-shadow: 0 20px 44px rgba(74, 12, 40, 0.48), 0 0 22px rgba(255, 226, 153, 0.22);
+        }
+        .flip-back {
+            background: linear-gradient(145deg, rgba(200, 45, 107, 0.88) 0%, rgba(110, 20, 60, 0.94) 65%, rgba(155, 29, 84, 0.9) 100%);
+            border: 1px solid rgba(255, 226, 153, 0.75);
+            box-shadow:
+                0 20px 48px rgba(74, 12, 40, 0.48),
+                inset 0 0 24px rgba(255, 226, 153, 0.22);
+            transform: rotateY(180deg);
+        }
+
+        /* Pulsing Signature Badge & Card Boom Glow */
+        @keyframes signatureAura {
+            0%, 100% { box-shadow: 0 0 18px rgba(255, 226, 153, 0.32), 0 0 32px rgba(243, 139, 178, 0.25); }
+            50% { box-shadow: 0 0 28px rgba(255, 226, 153, 0.58), 0 0 46px rgba(243, 139, 178, 0.42); }
+        }
+        .signature-pulse {
+            animation: signatureAura 3.4s ease-in-out infinite;
+        }
+
+        @keyframes boomGlow {
+            0% { box-shadow: 0 0 0 0 rgba(255, 226, 153, 0.75); }
+            70% { box-shadow: 0 0 0 28px rgba(255, 226, 153, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 226, 153, 0); }
+        }
+        .pulse-boom {
+            animation: boomGlow 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-goldlux-200 selection:text-berry-950">
+
+    <!-- Ambient Deep-Pink & Champagne Aurora Orbs -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="aurora-orb absolute -top-28 -left-24 w-[480px] h-[480px] rounded-full bg-berry-400/28 blur-[115px]"></div>
+        <div class="aurora-orb absolute top-1/3 -right-28 w-[460px] h-[460px] rounded-full bg-goldlux-200/22 blur-[120px]" style="animation-delay: -5s;"></div>
+        <div class="aurora-orb absolute -bottom-28 left-1/4 w-[520px] h-[520px] rounded-full bg-berry-600/35 blur-[125px]" style="animation-delay: -9s;"></div>
+    </div>
+
+    <!-- Golden Light-Bloom Flash Overlay -->
+    <div id="bloomFlash" class="fixed inset-0 z-40"></div>
+
+    <!-- 60fps High-DPI Celebration Canvas (Butterflies, Fireworks, Shockwaves, Petals & Starlight) -->
+    <canvas id="fxCanvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+
+    <!-- =========================================================================
+         FIRST PAGE: ROMANTIC DEEP-PINK COVER GATE (#cover-gate)
+    ========================================================================== -->
+    <section id="cover-gate" class="fixed inset-0 z-30 flex flex-col items-center justify-center px-5 py-8 text-center bg-gradient-to-br from-berry-900/85 via-berry-700/80 to-berry-600/85 backdrop-blur-md">
+        <!-- Editorial Double-Hairline Champagne-Gold Outer Frame -->
+        <div class="max-w-md w-full p-2.5 rounded-[2.35rem] border border-goldlux-200/55 bg-berry-900/45 shadow-2xl shadow-berry-950/50">
+            <div class="w-full py-10 px-6 sm:px-9 rounded-[1.95rem] berry-glass relative overflow-hidden">
+
+                <!-- Ornamental Corner Filigree Accents -->
+                <svg class="absolute top-3.5 left-3.5 w-7 h-7 text-goldlux-200/75" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <path d="M2 14V4a2 2 0 012-2h10M6 10V6h4" stroke-linecap="round"/>
+                </svg>
+                <svg class="absolute top-3.5 right-3.5 w-7 h-7 text-goldlux-200/75" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <path d="M26 14V4a2 2 0 00-2-2H14M22 10V6h-4" stroke-linecap="round"/>
+                </svg>
+                <svg class="absolute bottom-3.5 left-3.5 w-7 h-7 text-goldlux-200/75" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <path d="M2 14v10a2 2 0 002 2h10M6 18v4h4" stroke-linecap="round"/>
+                </svg>
+                <svg class="absolute bottom-3.5 right-3.5 w-7 h-7 text-goldlux-200/75" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <path d="M26 14v10a2 2 0 01-2 2H14M22 18v4h-4" stroke-linecap="round"/>
+                </svg>
+
+                <!-- Top Label -->
+                <span class="inline-block text-[10px] sm:text-[11px] tracking-[0.26em] text-goldlux-200 font-semibold uppercase mb-7">
+                    UROOJ'S WORLD · EXCLUSIVELY FOR YOU
+                </span>
+
+                <!-- Intricate Rose-Gold Crest with Counter-Rotating Rings & Perched Golden Butterfly -->
+                <div class="relative mx-auto w-32 h-32 mb-7 flex items-center justify-center">
+                    <svg class="orbit-cw absolute inset-0 w-full h-full text-goldlux-200/70" viewBox="0 0 130 130" fill="none">
+                        <circle cx="65" cy="65" r="60" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 6"/>
+                        <circle cx="65" cy="5" r="3.2" fill="#ffe299"/>
+                        <circle cx="65" cy="125" r="2.5" fill="#ffd6e6"/>
+                    </svg>
+
+                    <svg class="orbit-ccw absolute inset-2.5 w-[108px] h-[108px] text-berry-200/60" viewBox="0 0 110 110" fill="none">
+                        <circle cx="55" cy="55" r="50" stroke="currentColor" stroke-width="1" stroke-dasharray="16 6"/>
+                    </svg>
+
+                    <svg class="emblem-butterfly absolute -top-1 right-0 w-9 h-9 text-goldlux-200 drop-shadow-[0_0_12px_rgba(255,226,153,0.9)] z-20" viewBox="0 0 36 36" fill="currentColor">
+                        <path d="M18 17C14 9 4 6 4 14C4 19 11 20 16 19C11 21 6 25 9 29C12 32 16 26 18 21C20 26 24 32 27 29C30 25 25 21 20 19C25 20 32 19 32 14C32 6 22 9 18 17Z"/>
+                    </svg>
+
+                    <div class="w-[86px] h-[86px] rounded-full bg-gradient-to-br from-berry-600 via-berry-800 to-berry-900 border border-goldlux-200/80 shadow-[0_0_32px_rgba(255,226,153,0.35)] flex items-center justify-center relative">
+                        <span class="font-display italic text-5xl text-goldlux-100 drop-shadow-[0_2px_12px_rgba(255,226,153,0.6)] select-none pr-0.5">U</span>
+                    </div>
+                </div>
+
+                <h1 class="font-display text-4xl sm:text-[46px] font-semibold text-goldlux-100 leading-tight mb-3">
+                    For You, <span class="italic text-goldlux-200 font-normal">Urooj</span>
+                </h1>
+
+                <p class="font-display italic text-xl sm:text-[22px] text-berry-200 mb-8 leading-snug">
+                    Every detail here was crafted just to see you smile.
+                </p>
+
+                <button id="enterWorldBtn" onclick="enterUroojsWorld(event)" class="btn-berry-gold magnetic-btn px-8 py-4 rounded-full text-xs sm:text-sm tracking-[0.18em] uppercase inline-flex items-center gap-3 cursor-pointer">
+                    <span>Enter Urooj's World</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         EXPANDED LUXURY JOURNEY (REVEALED AFTER CELEBRATION BOOM)
+    ========================================================================== -->
+    <main id="mainExperience" class="hidden relative z-10 max-w-3xl mx-auto px-5 sm:px-8 py-14 sm:py-20 space-y-12 sm:space-y-16">
+
+        <!-- Top Editorial Crest Bar -->
+        <header class="cascade-item text-center">
+            <div class="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-white/12 border border-goldlux-200/45 text-[10px] sm:text-[11px] tracking-[0.24em] text-goldlux-200 font-semibold uppercase mb-4 shadow-lg">
+                <span>UROOJ'S WORLD</span>
+                <span class="text-goldlux-100">✦</span>
+                <span>EST. IN MY HEART</span>
+            </div>
+            <h2 class="font-display text-4xl sm:text-5xl font-semibold text-goldlux-100 leading-tight">
+                Welcome to <span class="italic text-goldlux-200 font-normal">Your</span> Sanctuary
+            </h2>
+        </header>
+
+        <!-- SECTION 1: ILLUMINATED LOVE NOTE -->
+        <section id="love-note" class="cascade-item">
+            <div class="berry-glass rounded-[2rem] p-8 sm:p-11 relative overflow-hidden text-center">
+                <div class="flex items-center justify-center gap-3 mb-5">
+                    <span class="h-px w-12 bg-gradient-to-r from-transparent to-goldlux-200/70"></span>
+                    <span class="text-[11px] tracking-[0.26em] text-goldlux-200 font-semibold uppercase">
+                        For My Favorite Person
+                    </span>
+                    <span class="h-px w-12 bg-gradient-to-l from-transparent to-goldlux-200/70"></span>
+                </div>
+
+                <blockquote class="font-display text-2xl sm:text-[32px] text-goldlux-100 leading-relaxed max-w-2xl mx-auto mb-7">
+                    “In a world full of noise, Urooj, you are my <span class="gold-highlight">calm</span>, my <span class="gold-highlight">light</span>, and my <span class="gold-highlight">favorite place</span> to be.”
+                </blockquote>
+
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <div class="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-gradient-to-r from-berry-800/90 via-berry-600/90 to-berry-800/90 border border-goldlux-200/75 signature-pulse">
+                        <span class="text-goldlux-200 text-sm">♥</span>
+                        <span class="font-display italic font-semibold text-xl sm:text-2xl text-goldlux-100 tracking-wide">
+                            I Love You, Urooj
+                        </span>
+                        <span class="text-goldlux-200 text-xs">✨</span>
+                    </div>
+
+                    <button onclick="abdullahSignatureBoom(event)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/14 hover:bg-white/22 border border-goldlux-200/65 text-goldlux-200 text-xs sm:text-sm font-semibold tracking-wider transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer">
+                        <span>From Abdullah</span>
+                        <span>·</span>
+                        <span class="font-display italic text-base text-goldlux-100">Your Abdullah 🦋</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: 3D FLIP CELEBRATION CARDS -->
+        <section id="flip-cards" class="cascade-item">
+            <div class="text-center mb-6">
+                <span class="text-[11px] tracking-[0.25em] text-goldlux-200 font-semibold uppercase">Tap Any Card to Flip & Celebrate</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="flip-card flip-perspective cursor-pointer" onclick="flipCardBoom(this, event)">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front">
+                            <span class="text-2xl mb-2">✨</span>
+                            <h3 class="font-display text-2xl text-goldlux-100 font-semibold">Your Smile</h3>
+                            <p class="text-xs text-berry-200 mt-1">Tap to reveal</p>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <p class="font-display italic text-xl text-goldlux-100 leading-snug">
+                                It turns an ordinary moment into my <span class="gold-highlight">favorite memory</span>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card flip-perspective cursor-pointer" onclick="flipCardBoom(this, event)">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front">
+                            <span class="text-2xl mb-2">🦋</span>
+                            <h3 class="font-display text-2xl text-goldlux-100 font-semibold">Your Grace</h3>
+                            <p class="text-xs text-berry-200 mt-1">Tap to reveal</p>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <p class="font-display italic text-xl text-goldlux-100 leading-snug">
+                                Effortless, gentle, and <span class="gold-highlight">unforgettable</span> in every way.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: MOOD CONSOLE -->
+        <section id="mood-console" class="cascade-item">
+            <div class="berry-glass rounded-[2rem] p-7 sm:p-9 text-center">
+                <span class="text-[11px] tracking-[0.25em] text-goldlux-200 font-semibold uppercase block mb-4">
+                    Whenever You Need a Note
+                </span>
+                <div class="flex flex-wrap justify-center gap-2.5 mb-6">
+                    <button class="mood-pill is-active px-4 py-2 rounded-full text-xs cursor-pointer" onclick="selectMood(0, this, event)">Missing Me?</button>
+                    <button class="mood-pill px-4 py-2 rounded-full text-xs cursor-pointer" onclick="selectMood(1, this, event)">Need a Smile?</button>
+                    <button class="mood-pill px-4 py-2 rounded-full text-xs cursor-pointer" onclick="selectMood(2, this, event)">Long Day?</button>
+                    <button class="mood-pill px-4 py-2 rounded-full text-xs cursor-pointer" onclick="selectMood(3, this, event)">Always Yours</button>
+                </div>
+                <p id="moodText" class="font-display text-2xl sm:text-[26px] text-goldlux-100 leading-relaxed max-w-xl mx-auto">
+                    “Close your eyes for a second—my heart is right beside yours, <span class="gold-highlight">Urooj</span>.”
+                </p>
+            </div>
+        </section>
+
+        <!-- SECTION 4: REASONS SPOTLIGHT -->
+        <section id="reasons-spotlight" class="cascade-item">
+            <div class="berry-glass rounded-[2rem] p-7 sm:p-9 text-center">
+                <span class="text-[11px] tracking-[0.25em] text-goldlux-200 font-semibold uppercase block mb-4">
+                    Little Reasons I Adore You
+                </span>
+                <p id="reasonText" class="font-display text-2xl sm:text-[26px] text-goldlux-100 leading-relaxed max-w-xl mx-auto mb-6">
+                    “The effortless <span class="gold-highlight">warmth</span> in your voice that instantly makes any hard day feel lighter.”
+                </p>
+                <button onclick="nextReason(event)" class="btn-berry-gold px-6 py-2.5 rounded-full text-xs tracking-[0.16em] uppercase cursor-pointer">
+                    Next Reason ✨
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 5: GRAND FINALE — "I LOVE YOU, UROOJ" CELEBRATION SANCTUARY -->
+        <section id="grand-finale" class="cascade-item">
+            <div id="finaleCard" class="berry-glass rounded-[2.25rem] p-8 sm:p-12 text-center relative overflow-hidden border-goldlux-200/60">
+                <svg class="emblem-butterfly absolute top-5 left-6 w-7 h-7 text-goldlux-200/75" viewBox="0 0 36 36" fill="currentColor">
+                    <path d="M18 17C14 9 4 6 4 14C4 19 11 20 16 19C11 21 6 25 9 29C12 32 16 26 18 21C20 26 24 32 27 29C30 25 25 21 20 19C25 20 32 19 32 14C32 6 22 9 18 17Z"/>
+                </svg>
+                <svg class="emblem-butterfly absolute top-5 right-6 w-7 h-7 text-berry-200/80" style="animation-delay: -1.4s;" viewBox="0 0 36 36" fill="currentColor">
+                    <path d="M18 17C14 9 4 6 4 14C4 19 11 20 16 19C11 21 6 25 9 29C12 32 16 26 18 21C20 26 24 32 27 29C30 25 25 21 20 19C25 20 32 19 32 14C32 6 22 9 18 17Z"/>
+                </svg>
+
+                <p id="finaleQuote" class="font-display italic text-xl sm:text-2xl text-berry-200 mb-6 max-w-lg mx-auto">
+                    “Today, tomorrow, and in every <span class="gold-highlight">version</span> of my life.”
+                </p>
+
+                <!-- Explicit Dedication Plaque From Abdullah -->
+                <div class="max-w-md mx-auto mb-8 px-5 py-3.5 rounded-2xl bg-berry-950/55 border border-goldlux-200/45 shadow-inner">
+                    <span class="block text-[10px] tracking-[0.24em] text-goldlux-200 font-semibold uppercase mb-1">
+                        Made Exclusively For Urooj
+                    </span>
+                    <p class="font-display italic text-lg sm:text-xl text-goldlux-100">
+                        Built with all my heart by <span class="gold-highlight">Your Abdullah</span> — just to see you smile.
+                    </p>
+                </div>
+
+                <!-- Primary Grand Celebration Button -->
+                <button onclick="triggerGrandCelebration(event)" class="btn-berry-gold magnetic-btn px-8 sm:px-10 py-4 rounded-full text-xs sm:text-sm tracking-[0.18em] uppercase inline-flex items-center gap-3 cursor-pointer">
+                    <span>Celebrate My Love</span>
+                    <span>✨</span>
+                </button>
+
+                <!-- Incrementing Love-Pulse Counter -->
+                <div class="mt-7 pt-5 border-t border-goldlux-200/25 flex items-center justify-center gap-2.5 text-[11px] tracking-[0.2em] text-berry-200 font-semibold uppercase">
+                    <span>Love Pulses Sent to Urooj:</span>
+                    <span id="loveCounter" class="px-3 py-0.5 rounded-full bg-white/15 border border-goldlux-200/55 text-goldlux-100 font-bold text-xs">1</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Minimal Editorial Footer -->
+        <footer class="cascade-item text-center pb-10 space-y-1">
+            <p class="font-display italic text-lg sm:text-xl text-goldlux-100">
+                Crafted specially for Urooj · From <span class="italic text-goldlux-200 font-semibold">Your Abdullah</span> ♥
+            </p>
+            <p class="text-[11px] tracking-[0.22em] text-berry-200/90 uppercase">
+                Urooj's World · Forever Yours, Abdullah
+            </p>
+        </footer>
+    </main>
+
+    <!-- Floating Quick-Action Micro-Button ("Release Butterflies 🦋") -->
+    <button id="floatingButterflyBtn" onclick="quickReleaseButterflies(event)" class="hidden fixed bottom-5 right-5 z-40 px-4 py-2.5 rounded-full bg-berry-800/90 hover:bg-berry-700 backdrop-blur-md border border-goldlux-200/60 text-goldlux-100 font-semibold text-[10px] sm:text-[11px] tracking-[0.16em] uppercase shadow-[0_10px_28px_rgba(74,12,40,0.55)] inline-flex items-center gap-2 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer">
+        <span>Release Butterflies</span>
+        <span class="text-sm">🦋</span>
+    </button>
+
+    <!-- =========================================================================
+         60FPS CANVAS ENGINE: FLAPPING 3D BUTTERFLIES, FIREWORKS, SHOCKWAVES & PETALS
+    ========================================================================== -->
+    <script>
+        const moodMessages = [
+            '“Close your eyes for a second—my heart is right beside yours, <span class="gold-highlight">Urooj</span>.”',
+            '“Your <span class="gold-highlight">smile</span> is my favorite sight in the entire universe—never hide it.”',
+            '“Take a deep breath, my love—you are <span class="gold-highlight">stronger</span>, softer, and more cherished than you know.”',
+            '“No matter how busy the world gets, <span class="gold-highlight">you</span> are always my first thought.”'
+        ];
+
+        const reasonsList = [
+            '“The effortless <span class="gold-highlight">warmth</span> in your voice that instantly makes any hard day feel lighter.”',
+            '“How your eyes <span class="gold-highlight">sparkle</span> whenever you talk about the little things you love.”',
+            '“Your rare, gentle <span class="gold-highlight">kindness</span> that makes everyone around you feel valued.”',
+            '“True to your name, Urooj, you lift my <span class="gold-highlight">spirit</span> higher every single day.”',
+            '“The peaceful <span class="gold-highlight">silence</span> we can share without needing a single word.”',
+            '“Simply being <span class="gold-highlight">yourself</span>—unapologetically graceful, real, and unforgettable.”'
+        ];
+
+        const finaleQuotes = [
+            '“Today, tomorrow, and in every <span class="gold-highlight">version</span> of my life.”',
+            '“You are my favorite <span class="gold-highlight">blessing</span>, my calm, and my happiest thought.”',
+            '“Every heartbeat whispers the same truth: <span class="gold-highlight">I love you</span> endlessly.”',
+            '“In every room, in every season, my eyes will always look for <span class="gold-highlight">Urooj</span>.”'
+        ];
+
+        let currentReasonIdx = 0;
+        let currentFinaleIdx = 0;
+        let loveMoments = 1;
+
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const dx = (e.clientX - rect.left - rect.width / 2) * 0.18;
+                const dy = (e.clientY - rect.top - rect.height / 2) * 0.22;
+                btn.style.transform = `translate(${dx}px, ${dy}px)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0px, 0px)';
+            });
+        });
+
+        function getClickPoint(event, fallbackEl) {
+            if (event && (event.clientX || event.clientY)) {
+                return { x: event.clientX, y: event.clientY };
+            }
+            const target = (event && event.currentTarget) || fallbackEl;
+            if (target) {
+                const r = target.getBoundingClientRect();
+                return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+            }
+            return { x: width / 2, y: height / 2 };
+        }
+
+        function enterUroojsWorld(event) {
+            const pt = getClickPoint(event, document.getElementById('enterWorldBtn'));
+            const cx = pt.x;
+            const cy = pt.y;
+
+            spawnShockwave(cx, cy, 360, '255, 226, 153');
+            setTimeout(() => spawnShockwave(cx, cy, 280, '243, 139, 178'), 70);
+            setTimeout(() => spawnShockwave(cx, cy, 210, '255, 214, 230'), 140);
+            setTimeout(() => spawnShockwave(cx, cy, 140, '255, 249, 234'), 210);
+
+            spawnFireworkBurst(cx, cy, 95, 1.55);
+            spawnFireworkBurst(width * 0.25, height * 0.35, 50, 1.15);
+            spawnFireworkBurst(width * 0.75, height * 0.35, 50, 1.15);
+            spawnButterflies(cx, cy, 20, true);
+
+            const flash = document.getElementById('bloomFlash');
+            flash.classList.add('is-flashing');
+            setTimeout(() => flash.classList.remove('is-flashing'), 230);
+
+            const cover = document.getElementById('cover-gate');
+            const main = document.getElementById('mainExperience');
+            const floatBtn = document.getElementById('floatingButterflyBtn');
+
+            cover.classList.add('is-unveiled');
+
+            setTimeout(() => {
+                cover.style.display = 'none';
+                main.classList.remove('hidden');
+                floatBtn.classList.remove('hidden');
+
+                const items = main.querySelectorAll('.cascade-item');
+                items.forEach((el, idx) => {
+                    setTimeout(() => {
+                        el.classList.add('is-revealed');
+                    }, 125 * idx);
+                });
+            }, 420);
+        }
+
+        function flipCardBoom(cardEl, event) {
+            cardEl.classList.toggle('is-flipped');
+            const inner = cardEl.querySelector('.flip-inner');
+            if (inner) {
+                inner.classList.remove('pulse-boom');
+                void inner.offsetWidth;
+                inner.classList.add('pulse-boom');
+            }
+            const pt = getClickPoint(event, cardEl);
+            spawnShockwave(pt.x, pt.y, 190, '255, 226, 153');
+            spawnFireworkBurst(pt.x, pt.y, 34, 1.0);
+            spawnButterflies(pt.x, pt.y, 5, false);
+        }
+
+        function selectMood(idx, btnEl, event) {
+            document.querySelectorAll('.mood-pill').forEach(p => p.classList.remove('is-active'));
+            btnEl.classList.add('is-active');
+            const moodText = document.getElementById('moodText');
+            moodText.innerHTML = moodMessages[idx] || moodMessages[0];
+
+            const pt = getClickPoint(event, btnEl);
+            spawnShockwave(pt.x, pt.y, 150, '243, 139, 178');
+            spawnFireworkBurst(pt.x, pt.y, 24, 0.85);
+            spawnButterflies(pt.x, pt.y, 4, false);
+        }
+
+        function nextReason(event) {
+            currentReasonIdx = (currentReasonIdx + 1) % reasonsList.length;
+            const reasonText = document.getElementById('reasonText');
+            reasonText.innerHTML = reasonsList[currentReasonIdx];
+
+            const pt = getClickPoint(event, event && event.currentTarget);
+            spawnShockwave(pt.x, pt.y, 170, '255, 226, 153');
+            spawnFireworkBurst(pt.x, pt.y, 28, 0.9);
+            spawnButterflies(pt.x, pt.y, 5, false);
+        }
+
+        function abdullahSignatureBoom(event) {
+            const pt = getClickPoint(event, event && event.currentTarget);
+            spawnShockwave(pt.x, pt.y, 240, '255, 226, 153');
+            setTimeout(() => spawnShockwave(pt.x, pt.y, 170, '243, 139, 178'), 80);
+            spawnFireworkBurst(pt.x, pt.y, 48, 1.15);
+            spawnButterflies(pt.x, pt.y, 8, true);
+            incrementLoveCounter(1);
+        }
+
+        function triggerGrandCelebration(event) {
+            currentFinaleIdx = (currentFinaleIdx + 1) % finaleQuotes.length;
+            const finaleQuote = document.getElementById('finaleQuote');
+            finaleQuote.innerHTML = finaleQuotes[currentFinaleIdx];
+
+            const card = document.getElementById('finaleCard');
+            card.classList.remove('pulse-boom');
+            void card.offsetWidth;
+            card.classList.add('pulse-boom');
+
+            const pt = getClickPoint(event, card);
+            spawnShockwave(pt.x, pt.y, 340, '255, 226, 153');
+            setTimeout(() => spawnShockwave(pt.x, pt.y, 250, '243, 139, 178'), 90);
+            spawnFireworkBurst(pt.x, pt.y, 80, 1.45);
+            spawnFireworkBurst(width * 0.22, height * 0.3, 45, 1.1);
+            spawnFireworkBurst(width * 0.78, height * 0.3, 45, 1.1);
+            spawnButterflies(pt.x, pt.y, 16, true);
+            incrementLoveCounter(1);
+        }
+
+        function quickReleaseButterflies(event) {
+            const pt = getClickPoint(event, document.getElementById('floatingButterflyBtn'));
+            spawnShockwave(pt.x, pt.y, 160, '255, 226, 153');
+            spawnFireworkBurst(pt.x, pt.y, 26, 0.9);
+            spawnButterflies(pt.x, pt.y, 10, true);
+        }
+
+        function incrementLoveCounter(amount) {
+            loveMoments += amount;
+            const el = document.getElementById('loveCounter');
+            if (el) el.textContent = String(loveMoments);
+        }
+
+        const canvas = document.getElementById('fxCanvas');
+        const ctx = canvas.getContext('2d');
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        function resizeCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const shockwaves = [];
+        const particles = [];
+        const butterflies = [];
+
+        function spawnShockwave(x, y, maxRadius, rgbStr) {
+            shockwaves.push({ x, y, radius: 10, maxRadius, alpha: 0.9, rgb: rgbStr });
+        }
+
+        function spawnFireworkBurst(x, y, count, power) {
+            const palette = ['#ffe299', '#f38bb2', '#ffd6e6', '#fff9ea', '#ff7aa8'];
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+                const speed = (1.8 + Math.random() * 5.2) * power;
+                particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 0.8,
+                    size: 2 + Math.random() * 3.2,
+                    color: palette[i % palette.length],
+                    alpha: 1,
+                    decay: 0.012 + Math.random() * 0.014,
+                    gravity: 0.055
+                });
+            }
+        }
+
+        function spawnButterflies(x, y, count, boost) {
+            const wingColors = [
+                ['#ffe299', '#f38bb2'],
+                ['#ffd6e6', '#c82d6b'],
+                ['#fff9ea', '#f7cf79']
+            ];
+            for (let i = 0; i < count; i++) {
+                const pair = wingColors[i % wingColors.length];
+                const spreadAngle = -Math.PI / 2 + (Math.random() - 0.5) * 2.4;
+                const speed = (boost ? 2.4 : 1.4) + Math.random() * 2.2;
+                butterflies.push({
+                    x: x + (Math.random() - 0.5) * 36,
+                    y: y + (Math.random() - 0.5) * 24,
+                    vx: Math.cos(spreadAngle) * speed,
+                    vy: Math.sin(spreadAngle) * speed - 0.6,
+                    wingPhase: Math.random() * Math.PI * 2,
+                    wingSpeed: 0.22 + Math.random() * 0.12,
+                    scale: 0.65 + Math.random() * 0.55,
+                    driftPhase: Math.random() * Math.PI * 2,
+                    primary: pair[0],
+                    secondary: pair[1],
+                    alpha: 1,
+                    life: 0,
+                    maxLife: 210 + Math.random() * 110
+                });
+            }
+        }
+
+        function drawButterfly(b) {
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, b.alpha);
+            ctx.translate(b.x, b.y);
+            const tilt = Math.max(-0.55, Math.min(0.55, b.vx * 0.12));
+            ctx.rotate(tilt);
+            ctx.scale(b.scale, b.scale);
+
+            const flap = Math.cos(b.wingPhase);
+            const wingSpan = Math.max(0.22, Math.abs(flap)) * 15;
+
+            ctx.shadowColor = b.primary;
+            ctx.shadowBlur = 10;
+
+            // Left wing
+            ctx.fillStyle = b.primary;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-wingSpan, -14, -wingSpan - 4, -2, -wingSpan * 0.65, 6);
+            ctx.bezierCurveTo(-wingSpan * 0.35, 11, -2, 8, 0, 2);
+            ctx.fill();
+
+            // Right wing
+            ctx.fillStyle = b.secondary;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(wingSpan, -14, wingSpan + 4, -2, wingSpan * 0.65, 6);
+            ctx.bezierCurveTo(wingSpan * 0.35, 11, 2, 8, 0, 2);
+            ctx.fill();
+
+            // Body
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = '#fff9ea';
+            ctx.beginPath();
+            ctx.ellipse(0, 1, 1.7, 7, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function animateFX() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = shockwaves.length - 1; i >= 0; i--) {
+                const sw = shockwaves[i];
+                sw.radius += (sw.maxRadius - sw.radius) * 0.085 + 2.2;
+                sw.alpha -= 0.022;
+                if (sw.alpha <= 0) {
+                    shockwaves.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+                ctx.strokeStyle = `rgba(${sw.rgb}, ${sw.alpha})`;
+                ctx.lineWidth = 2.4;
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.vx *= 0.985;
+                p.alpha -= p.decay;
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.fillStyle = p.color;
+                ctx.shadowColor = p.color;
+                ctx.shadowBlur = 8;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            for (let i = butterflies.length - 1; i >= 0; i--) {
+                const b = butterflies[i];
+                b.life++;
+                b.wingPhase += b.wingSpeed;
+                b.driftPhase += 0.045;
+                b.x += b.vx + Math.cos(b.driftPhase) * 0.65;
+                b.y += b.vy - 0.35;
+                b.vy *= 0.992;
+
+                if (b.life > b.maxLife * 0.72) {
+                    b.alpha -= 0.018;
+                }
+                if (b.alpha <= 0 || b.y < -60) {
+                    butterflies.splice(i, 1);
+                    continue;
+                }
+                drawButterfly(b);
+            }
+
+            requestAnimationFrame(animateFX);
+        }
+        animateFX();
+    </script>
+</body>
+</html>
